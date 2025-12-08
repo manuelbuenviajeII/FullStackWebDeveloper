@@ -1,34 +1,24 @@
 # Site settings
 title: Zuitt IT Solutions
 description: IT Solutions and Web Development Services
-baseurl: ""
-url: ""
+
+# IMPORTANT: Remove theme
+# theme: jekyll-theme-primer  # ← Remove this line!
 
 # Build settings
 markdown: kramdown
-encoding: utf-8
 
-# Plugins
+# Minimal plugins only
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
 
-# Exclude from processing
+# Exclude files
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
+  - vendor/
   - README.md
-  - LICENSE
 
-# Defaults
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
+# Don't look for files in docs folder
+# source: .  # Build from root directory
