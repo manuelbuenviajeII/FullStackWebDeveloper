@@ -1,0 +1,34 @@
+# Site settings
+title: Zuitt IT Solutions
+description: IT Solutions and Web Development Services
+baseurl: ""
+url: ""
+
+# Build settings
+markdown: kramdown
+encoding: utf-8
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+  - LICENSE
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
