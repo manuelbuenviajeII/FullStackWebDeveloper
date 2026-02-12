@@ -1,3 +1,12 @@
+// DISABLE OLD FORM HANDLER - Web3Forms na ang bahala
+const oldFormHandler = document.getElementById('contactForm');
+if (oldFormHandler) {
+    // Remove old submit event listeners
+    const newForm = oldFormHandler.cloneNode(true);
+    oldFormHandler.parentNode.replaceChild(newForm, oldFormHandler);
+}
+
+
 // API Configuration
 const API_BASE_URL = 'http://localhost:5000/api';
 
