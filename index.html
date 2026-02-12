@@ -359,19 +359,35 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm">
+                
+                <!-- WEB3FORMS INTEGRATION - Updated with your new access key -->
+                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    <!-- Web3Forms Access Key -->
+                    <input type="hidden" name="access_key" value="2603f6e9-b6a8-44ed-bdc2-bad82d1b5a57">
+                    
+                    <!-- Bot Protection (Honeypot) -->
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                    
+                    <!-- Redirect after submission (optional) -->
+                    <input type="hidden" name="redirect" value="https://manuelbuenviajeii.github.io/portfolio/thank-you">
+                    
+                    <!-- Form Fields -->
                     <div class="form-row">
                         <input type="text" id="name" name="name" placeholder="Your Name" required>
                         <input type="email" id="email" name="email" placeholder="Your Email" required>
                     </div>
                     <input type="text" id="subject" name="subject" placeholder="Subject" required>
                     <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn btn-primary">
+                    
+                    <!-- Submit Button with Loader -->
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
                         <span class="btn-text">Send Message</span>
                         <span class="btn-loader" style="display: none;">
-                            <i class="fas fa-spinner fa-spin"></i>
+                            <i class="fas fa-spinner fa-spin"></i> Sending...
                         </span>
                     </button>
+                    
+                    <!-- Form Message (Success/Error) -->
                     <div class="form-message" id="formMessage"></div>
                 </form>
             </div>
@@ -394,5 +410,38 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="script.js"></script>
+    
+    <!-- Web3Forms Additional Script for Better UX -->
+    <script>
+        // Handle Web3Forms form submission with loading state
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoader = submitBtn.querySelector('.btn-loader');
+            const formMessage = document.getElementById('formMessage');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Show loading state
+                    btnText.style.display = 'none';
+                    btnLoader.style.display = 'inline-block';
+                    submitBtn.disabled = true;
+                    formMessage.innerHTML = '';
+                    formMessage.className = 'form-message';
+                    
+                    // Form will submit normally to Web3Forms
+                    // The success/error will be handled by redirect or page response
+                    
+                    // Reset button after 10 seconds (in case of no response)
+                    setTimeout(function() {
+                        btnText.style.display = 'inline-block';
+                        btnLoader.style.display = 'none';
+                        submitBtn.disabled = false;
+                    }, 10000);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
