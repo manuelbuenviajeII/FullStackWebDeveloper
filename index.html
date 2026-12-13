@@ -6,6 +6,58 @@
     <title>Manuel Buenviaje II - Full Stack Developer</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Added specific styles for the image shape animation -->
+    <style>
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px; /* Adjust based on your preference */
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            /* This creates the organic shape */
+            clip-path: polygon(
+                0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 
+                95% 50%, 100% 85%, 85% 100%, 50% 95%, 
+                15% 100%, 0% 85%, 5% 50%
+            );
+            /* This makes the shape move */
+            animation: morphing 8s ease-in-out infinite;
+            border: 5px solid #00d4ff; /* Cyan border to match your theme */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Keyframes for the moving shape */
+        @keyframes morphing {
+            0% {
+                clip-path: polygon(0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 95% 50%, 100% 85%, 85% 100%, 50% 95%, 15% 100%, 0% 85%, 5% 50%);
+                border-radius: 0%;
+            }
+            50% {
+                clip-path: polygon(5% 25%, 25% 5%, 55% 0%, 90% 10%, 95% 45%, 100% 80%, 80% 95%, 55% 100%, 20% 95%, 0% 75%, 5% 50%);
+                border-radius: 20%; /* Slight rounding for smoother transition */
+            }
+            100% {
+                clip-path: polygon(0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 95% 50%, 100% 85%, 85% 100%, 50% 95%, 15% 100%, 0% 85%, 5% 50%);
+                border-radius: 0%;
+            }
+        }
+
+        /* Optional: Hover effect to make it pop */
+        .hero-image img:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+            animation-play-state: paused; /* Pauses the morphing on hover */
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
@@ -56,9 +108,12 @@
                         </a>
                     </div>
                 </div>
+                
+                <!-- MODIFIED HERO IMAGE SECTION -->
                 <div class="hero-image">
-                    <div class="image-background"></div>
-                    <img src="https://scontent.fmnl35-1.fna.fbcdn.net/v/t39.30808-6/508228320_122096121284920246_7807933611631762736_n.jpg?stp=dst-jpg_tt6&cstp=mx719x719&ctp=s719x719&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEfXVCat7mjvrMVhnVPHFhFUiYyAMUkaNdSJjIAxSRo1wKq6Lt-g4dufm1L1a7_lWvfIPMwAXAORbryAO74YheQ&_nc_ohc=fD5h6JfiWmkQ7kNvwFMiAzH&_nc_oc=Adp2C_ncB6hb2QIXcBtO8X6WsIEdkSeVevesrI9CE9h0_oKbhJPa0r90RJyK5tKRdY8&_nc_zt=23&_nc_ht=scontent.fmnl35-1.fna&_nc_gid=QvyUsSu0MyAFqYPYNk5Nmw&_nc_ss=7b3a8&oh=00_AQUcNUo8QRE9VLIfvYFLnZerA6PPaFWbzxCRZKuxyYCs1Q&oe=6B24A11E">
+                    <!-- Removed the static image-background div -->
+                    <!-- The image now handles its own shape and animation -->
+                    <img src="https://scontent.fmnl35-1.fna.fbcdn.net/v/t39.30808-6/508228320_122096121284920246_7807933611631762736_n.jpg?stp=dst-jpg_tt6&cstp=mx719x719&ctp=s719x719&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEfXVCat7mjvrMVhnVPHFhFUiYyAMUkaNdSJjIAxSRo1wKq6Lt-g4dufm1L1a7_lWvfIPMwAXAORbryAO74YheQ&_nc_ohc=fD5h6JfiWmkQ7kNvwFMiAzH&_nc_oc=Adp2C_ncB6hb2QIXcBtO8X6WsIEdkSeVevesrI9CE9h0_oKbhJPa0r90RJyK5tKRdY8&_nc_zt=23&_nc_ht=scontent.fmnl35-1.fna&_nc_gid=QvyUsSu0MyAFqYPYNk5Nmw&_nc_ss=7b3a8&oh=00_AQUcNUo8QRE9VLIfvYFLnZerA6PPaFWbzxCRZKuxyYCs1Q&oe=6B24A11E" alt="Manuel Buenviaje">
                 </div>
             </div>
         </div>
