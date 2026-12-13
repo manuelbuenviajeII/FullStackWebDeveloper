@@ -7,55 +7,53 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Added specific styles for the image shape animation -->
+    <!-- Styles for the rotating cyan shape and image fit -->
     <style>
         .hero-image {
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            aspect-ratio: 1 / 1;
         }
 
-        .hero-image img {
+        /* The rotating cyan shape */
+        .image-background {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 450px; /* Adjust based on your preference */
-            height: auto;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            /* This creates the organic shape */
-            clip-path: polygon(
-                0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 
-                95% 50%, 100% 85%, 85% 100%, 50% 95%, 
-                15% 100%, 0% 85%, 5% 50%
-            );
-            /* This makes the shape move */
-            animation: morphing 8s ease-in-out infinite;
-            border: 5px solid #00d4ff; /* Cyan border to match your theme */
+            height: 100%;
+            background-color: #00d4ff; /* Cyan color */
+            border-radius: 50%; /* Make it circular */
+            animation: rotateCyan 6s linear infinite; /* Rotating animation */
+            z-index: 1;
+            /* Optional: Add a slight glow */
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        /* The image inside the shape */
+        .hero-image img {
             position: relative;
             z-index: 2;
+            width: 90%; /* Slightly smaller to fit inside the circle */
+            height: 90%;
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+            border-radius: 50%; /* Matches the circular shape */
+            border: 4px solid #0a192f; /* Adds a gap/border to separate image from cyan */
         }
 
-        /* Keyframes for the moving shape */
-        @keyframes morphing {
+        /* Keyframes for the rotating effect */
+        @keyframes rotateCyan {
             0% {
-                clip-path: polygon(0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 95% 50%, 100% 85%, 85% 100%, 50% 95%, 15% 100%, 0% 85%, 5% 50%);
-                border-radius: 0%;
-            }
-            50% {
-                clip-path: polygon(5% 25%, 25% 5%, 55% 0%, 90% 10%, 95% 45%, 100% 80%, 80% 95%, 55% 100%, 20% 95%, 0% 75%, 5% 50%);
-                border-radius: 20%; /* Slight rounding for smoother transition */
+                transform: rotate(0deg);
             }
             100% {
-                clip-path: polygon(0% 15%, 15% 0%, 50% 5%, 85% 0%, 100% 15%, 95% 50%, 100% 85%, 85% 100%, 50% 95%, 15% 100%, 0% 85%, 5% 50%);
-                border-radius: 0%;
+                transform: rotate(360deg);
             }
-        }
-
-        /* Optional: Hover effect to make it pop */
-        .hero-image img:hover {
-            transform: scale(1.05);
-            transition: transform 0.3s ease;
-            animation-play-state: paused; /* Pauses the morphing on hover */
         }
     </style>
 </head>
@@ -111,8 +109,9 @@
                 
                 <!-- MODIFIED HERO IMAGE SECTION -->
                 <div class="hero-image">
-                    <!-- Removed the static image-background div -->
-                    <!-- The image now handles its own shape and animation -->
+                    <!-- The rotating cyan background -->
+                    <div class="image-background"></div>
+                    <!-- The image sits inside/on top of it -->
                     <img src="https://scontent.fmnl35-1.fna.fbcdn.net/v/t39.30808-6/508228320_122096121284920246_7807933611631762736_n.jpg?stp=dst-jpg_tt6&cstp=mx719x719&ctp=s719x719&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEfXVCat7mjvrMVhnVPHFhFUiYyAMUkaNdSJjIAxSRo1wKq6Lt-g4dufm1L1a7_lWvfIPMwAXAORbryAO74YheQ&_nc_ohc=fD5h6JfiWmkQ7kNvwFMiAzH&_nc_oc=Adp2C_ncB6hb2QIXcBtO8X6WsIEdkSeVevesrI9CE9h0_oKbhJPa0r90RJyK5tKRdY8&_nc_zt=23&_nc_ht=scontent.fmnl35-1.fna&_nc_gid=QvyUsSu0MyAFqYPYNk5Nmw&_nc_ss=7b3a8&oh=00_AQUcNUo8QRE9VLIfvYFLnZerA6PPaFWbzxCRZKuxyYCs1Q&oe=6B24A11E" alt="Manuel Buenviaje">
                 </div>
             </div>
